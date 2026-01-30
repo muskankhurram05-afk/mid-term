@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Mental Health Awareness</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#e5e7eb;
+    line-height:1.7;
+    overflow-x:hidden;
+}
+
+/* HEADER / HERO */
+header{
+    min-height:70vh;
+    background:
+    linear-gradient(135deg, rgba(15,23,42,0.85), rgba(30,41,59,0.9)),
+    url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+    position:relative;
+}
+
+header::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:radial-gradient(circle at 20% 50%, rgba(56,189,248,0.1), transparent 50%);
+}
+
+header h1{
+    font-size:48px;
+    color:#fff;
+    margin-bottom:15px;
+    position:relative;
+    animation:slideDown 1s ease;
+    text-shadow:2px 2px 20px rgba(0,0,0,0.5);
+}
+
+header p{
+    max-width:700px;
+    margin:auto;
+    font-size:20px;
+    color:#c7d2fe;
+    position:relative;
+    animation:slideUp 1s ease 0.3s backwards;
+}
+
+/* NAV */
+nav{
+    background:rgba(2,6,23,0.95);
+    backdrop-filter:blur(10px);
+    padding:14px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 4px 20px rgba(0,0,0,0.5);
+}
+
+nav a{
+    color:#e5e7eb;
+    margin:8px;
+    text-decoration:none;
+    font-weight:600;
+    padding:8px 16px;
+    border-radius:25px;
+    transition:all 0.4s ease;
+    display:inline-block;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:50%;
+    width:0;
+    height:2px;
+    background:#38bdf8;
+    transition:all 0.4s ease;
+    transform:translateX(-50%);
+}
+
+nav a:hover{
+    background:#1e293b;
+    color:#38bdf8;
+    transform:translateY(-2px);
+}
+
+nav a:hover::after{
+    width:80%;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:60px 0;
+}
+
+/* SECTION CARD */
+.section{
+    background:linear-gradient(135deg, #020617 0%, #0f172a 100%);
+    border-radius:24px;
+    margin-bottom:50px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.7);
+    animation:fadeUp 0.8s ease forwards;
+    opacity:0;
+    border:1px solid rgba(56,189,248,0.1);
+    transition:all 0.5s ease;
+    position:relative;
+}
+
+.section::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:linear-gradient(135deg, rgba(56,189,248,0.05), transparent);
+    opacity:0;
+    transition:opacity 0.5s ease;
+}
+
+.section:hover{
+    transform:translateY(-10px);
+    box-shadow:0 30px 80px rgba(56,189,248,0.2);
+    border-color:rgba(56,189,248,0.3);
+}
+
+.section:hover::before{
+    opacity:1;
+}
+
+.section-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:350px;
+}
+
+.section:nth-child(even) .section-content{
+    direction:rtl;
+}
+
+.section:nth-child(even) .section-text{
+    direction:ltr;
+}
+
+.section-image{
+    position:relative;
+    overflow:hidden;
+}
+
+.section-image::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2));
+    opacity:0;
+    transition:opacity 0.5s ease;
+}
+
+.section:hover .section-image::after{
+    opacity:1;
+}
+
+.section img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.7s ease;
+}
+
+.section:hover img{
+    transform:scale(1.1);
+}
+
+.section-text{
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.section h2{
+    color:#38bdf8;
+    margin-bottom:15px;
+    font-size:32px;
+    position:relative;
+    display:inline-block;
+    animation:textGlow 2s ease infinite;
+}
+
+.section h2::after{
+    content:"";
+    position:absolute;
+    bottom:-8px;
+    left:0;
+    width:60px;
+    height:3px;
+    background:linear-gradient(90deg, #38bdf8, #8b5cf6);
+    border-radius:3px;
+}
+
+.section h3{
+    margin-top:20px;
+    margin-bottom:10px;
+    color:#a5b4fc;
+    font-size:20px;
+}
+
+.section p{
+    font-size:16px;
+    line-height:1.8;
+    color:#cbd5e1;
+    animation:fadeIn 1s ease 0.3s backwards;
+}
+
+.section ul{
+    margin-left:20px;
+    margin-top:12px;
+    animation:fadeIn 1s ease 0.5s backwards;
+}
+
+.section li{
+    margin-bottom:10px;
+    color:#cbd5e1;
+    position:relative;
+    padding-left:10px;
+    transition:all 0.3s ease;
+}
+
+.section li::before{
+    content:"▸";
+    position:absolute;
+    left:-10px;
+    color:#38bdf8;
+    font-weight:bold;
+}
+
+.section li:hover{
+    color:#fff;
+    transform:translateX(5px);
+}
+
+/* MANAGEMENT SECTION */
+.management-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+    padding:30px;
+}
+
+.management-card{
+    background:linear-gradient(135deg, #1e293b, #0f172a);
+    padding:25px;
+    border-radius:16px;
+    border:1px solid rgba(56,189,248,0.2);
+    transition:all 0.4s ease;
+    animation:fadeIn 0.8s ease forwards;
+}
+
+.management-card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 15px 40px rgba(56,189,248,0.3);
+    border-color:#38bdf8;
+}
+
+.management-card h3{
+    color:#38bdf8;
+    margin-bottom:12px;
+    font-size:22px;
+}
+
+.management-card p{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+.icon{
+    font-size:40px;
+    margin-bottom:15px;
+    display:block;
+    animation:bounce 2s ease infinite;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes textGlow{
+    0%, 100%{
+        text-shadow:0 0 10px rgba(56,189,248,0.5);
+    }
+    50%{
+        text-shadow:0 0 20px rgba(56,189,248,0.8), 0 0 30px rgba(56,189,248,0.6);
+    }
+}
+
+@keyframes bounce{
+    0%, 100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* STAGGER ANIMATION */
+.section:nth-child(1){animation-delay:0.1s;}
+.section:nth-child(2){animation-delay:0.2s;}
+.section:nth-child(3){animation-delay:0.3s;}
+.section:nth-child(4){animation-delay:0.4s;}
+.section:nth-child(5){animation-delay:0.5s;}
+.section:nth-child(6){animation-delay:0.6s;}
+.section:nth-child(7){animation-delay:0.7s;}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    background:#020617;
+    color:#94a3b8;
+    border-top:1px solid rgba(56,189,248,0.2);
+}
+
+footer p{
+    animation:fadeIn 1s ease;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+    header h1{font-size:32px;}
+    header p{font-size:16px;}
+    
+    .section-content{
+        grid-template-columns:1fr;
+    }
+    
+    .section:nth-child(even) .section-content{
+        direction:ltr;
+    }
+    
+    .section h2{font-size:26px;}
+    
+    nav a{
+        margin:5px;
+        padding:6px 12px;
+        font-size:14px;
+    }
+    
+    .management-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Student Mental Health Awareness</h1>
+        <p>
+            A supportive space to understand stress, anxiety, exam pressure,
+            and emotional well-being of students. You are not alone.
+        </p>
+    </div>
+</header>
+
+<nav>
+    <a href="#intro">Intro</a>
+    <a href="#academic">Academic Stress</a>
+    <a href="#exam">Exam Anxiety</a>
+    <a href="#anxiety">Anxiety</a>
+    <a href="#depression">Depression</a>
+    <a href="#burnout">Burnout</a>
+    <a href="#management">Management</a>
+</nav>
+
+<div class="container">
+
+<!-- INTRO -->
+<div class="section" id="intro">
+<div class="section-content">
+<div class="section-image">
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644" alt="Students studying together">
+</div>
+<div class="section-text">
+<h2>Introduction</h2>
+<p>
+Mental health is essential for students because it directly affects
+learning, confidence, emotional stability, and daily life. Understanding
+and addressing mental health challenges can lead to better academic 
+performance, stronger relationships, and overall well-being.
+</p>
+</div>
+</div>
+</div>
+
+<!-- ACADEMIC STRESS -->
+<div class="section" id="academic">
+<div class="section-content">
+<div class="section-image">
+<img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8" alt="Student stressed with books">
+</div>
+<div class="section-text">
+<h2>Academic Stress</h2>
+<p>Academic pressure is one of the leading causes of student stress worldwide.</p>
+<h3>Common Causes:</h3>
+<ul>
+<li>Heavy syllabus and tight deadlines</li>
+<li>High expectations from family and teachers</li>
+<li>Intense competition among peers</li>
+<li>Fear of disappointing others</li>
+<li>Balancing multiple subjects and assignments</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- EXAM ANXIETY -->
+<div class="section" id="exam">
+<div class="section-content">
+<div class="section-image">
+<img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b" alt="Student taking exam">
+</div>
+<div class="section-text">
+<h2>Exam Anxiety</h2>
+<p>Test anxiety can significantly impact performance and mental well-being.</p>
+<h3>Key Symptoms:</h3>
+<ul>
+<li>Fear of failure and negative outcomes</li>
+<li>Lack of adequate preparation time</li>
+<li>Physical symptoms: sweating, rapid heartbeat</li>
+<li>Mental blocks during exams</li>
+<li>Difficulty concentrating while studying</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ANXIETY -->
+<div class="section" id="anxiety">
+<div class="section-content">
+<div class="section-image">
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15" alt="Worried student">
+</div>
+<div class="section-text">
+<h2>Anxiety Disorders</h2>
+<p>
+Excessive worry that affects concentration, sleep, and daily activities.
+Students may experience constant nervousness, racing thoughts, and
+difficulty relaxing even during breaks. Anxiety can manifest physically
+through headaches, muscle tension, and fatigue.
+</p>
+</div>
+</div>
+</div>
+
+<!-- DEPRESSION -->
+<div class="section" id="depression">
+<div class="section-content">
+<div class="section-image">
+<img src="https://images.unsplash.com/photo-1509909756405-be0199881695" alt="Sad student alone">
+</div>
+<div class="section-text">
+<h2>Depression</h2>
+<p>
+Long-term sadness, low energy, and loss of interest in studies and activities
+that were once enjoyable. Depression can lead to social withdrawal, changes
+in eating and sleeping patterns, and feelings of hopelessness. It's important
+to recognize these signs early and seek support.
+</p>
+</div>
+</div>
+</div>
+
+<!-- BURNOUT -->
+<div class="section" id="burnout">
+<div class="section-content">
+<div class="section-image">
+<img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" alt="Exhausted student">
+</div>
+<div class="section-text">
+<h2>Burnout</h2>
+<p>
+Mental and physical exhaustion due to continuous stress and overwork.
+Burnout symptoms include chronic fatigue, reduced performance, cynicism
+about studies, and feeling emotionally drained. Taking breaks and setting
+boundaries is crucial for prevention.
+</p>
+</div>
+</div>
+</div>
+
+<!-- MANAGEMENT -->
+<div class="section" id="management">
+<div class="section-text">
+<h2>Stress Management Strategies</h2>
+<div class="management-grid">
+    <div class="management-card">
+        <span class="icon">🧘</span>
+        <h3>Mindfulness & Meditation</h3>
+        <p>Practice deep breathing, meditation, and staying present to reduce anxiety and improve focus.</p>
+    </div>
+    
+    <div class="management-card">
+        <span class="icon">⏰</span>
+        <h3>Time Management</h3>
+        <p>Create realistic schedules, break tasks into smaller steps, and prioritize important activities.</p>
+    </div>
+    
+    <div class="management-card">
+        <span class="icon">💪</span>
+        <h3>Physical Activity</h3>
+        <p>Regular exercise releases endorphins, reduces stress, and improves overall mental health.</p>
+    </div>
+    
+    <div class="management-card">
+        <span class="icon">👥</span>
+        <h3>Social Support</h3>
+        <p>Talk to friends, family, or counselors. Sharing your feelings can provide relief and perspective.</p>
+    </div>
+    
+    <div class="management-card">
+        <span class="icon">😴</span>
+        <h3>Adequate Sleep</h3>
+        <p>Maintain 7-9 hours of quality sleep to improve memory, concentration, and emotional regulation.</p>
+    </div>
+    
+    <div class="management-card">
+        <span class="icon">🎯</span>
+        <h3>Set Realistic Goals</h3>
+        <p>Avoid perfectionism. Set achievable goals and celebrate small victories along the way.</p>
+    </div>
+</div>
+</div>
+</div>
+
+</div>
+
+<footer>
+    <p>Remember: It's okay to not be okay. Seeking help is a sign of strength, not weakness.</p>
+    <p style="margin-top:10px;">© 2026 Student Mental Health Awareness | Take care of your mind 💙</p>
+</footer>
+
+<script>
+// Smooth scroll for navigation
+document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    });
+});
+
+// Intersection Observer for scroll animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.section').forEach(section => {
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
+</body>
+</html>
